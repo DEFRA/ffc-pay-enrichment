@@ -1,5 +1,5 @@
-jest.mock('uuid')
-const { v4: mockUuidv4 } = require('uuid')
+jest.mock('node:crypto')
+const { randomUUID: mockRandomUUID } = require('node:crypto')
 
 const { CORRELATION_ID } = require('../../../mocks/values/correlation-id')
 const { getCorrelationId } = require('../../../../app/enrichment/header/get-correlation-id')
@@ -7,7 +7,7 @@ const { getCorrelationId } = require('../../../../app/enrichment/header/get-corr
 describe('getCorrelationId', () => {
   beforeEach(() => {
     jest.clearAllMocks()
-    mockUuidv4.mockReturnValue(CORRELATION_ID)
+    mockRandomUUID.mockReturnValue(CORRELATION_ID)
   })
 
   test.each([
