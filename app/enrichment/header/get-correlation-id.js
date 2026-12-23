@@ -1,7 +1,7 @@
-const { v4: uuidv4 } = require('uuid')
+const { randomUUID } = require('node:crypto')
 
 const getCorrelationId = (correlationId) => {
-  return correlationId ?? uuidv4()
+  return correlationId ?? randomUUID()
 }
 
 module.exports = {
